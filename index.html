@@ -631,6 +631,101 @@
     <span class="lb-x" onclick="closeLb()">✕</span>
     <img id="lb-img" src="" alt="">
 </div>
+<!-- ── MUSIC PLAYER ── -->
+<div id="music-player">
+    <div id="music-info">
+        <span class="music-note" id="music-note">🎵</span>
+        <div class="music-text">
+            <!-- ✏️ Change song name if you want -->
+            <span class="music-title">Jhol</span>
+            <span class="music-sub">playing for you</span>
+        </div>
+    </div>
+    <button id="music-toggle" onclick="toggleMusic()">⏸</button>
+</div>
+
+<iframe id="yt-player"
+        src="https://www.youtube.com/embed/-2RAq5o5pwc?autoplay=1&loop=1&playlist=-2RAq5o5pwc&controls=0&mute=0&start=40"
+        allow="autoplay"
+        style="display:none; width:0; height:0; border:none;"
+></iframe>
+    style>
+    #music-player {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 999;
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,252,250,0.92);
+      border: 1.5px solid rgba(232,160,180,0.35);
+      border-radius: 60px;
+      padding: 10px 16px 10px 14px;
+      box-shadow: 0 8px 32px rgba(92,61,82,0.14);
+      backdrop-filter: blur(16px);
+      animation: float-in 1s ease 1.5s both;
+    }
+    @keyframes float-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    #music-info {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .music-note {
+      font-size: 1.3rem; display: inline-block;
+      animation: spin-note 3s ease-in-out infinite;
+    }
+    @keyframes spin-note {
+      0%,100% { transform: rotate(-12deg) scale(1); }
+      50%      { transform: rotate(12deg) scale(1.15); }
+    }
+    .music-text {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .music-title {
+      font-family: 'Georgia', serif;
+      font-style: italic; font-size: 0.92rem;
+      color: #5c3d52; font-weight: 600; line-height: 1;
+    }
+    .music-sub {
+      font-size: 0.58rem; letter-spacing: 2px;
+      text-transform: uppercase; color: #e8a0b4;
+    }
+    #music-toggle {
+      background: linear-gradient(135deg, #e8a0b4, #d5c5f0);
+      border: none; border-radius: 50%;
+      width: 34px; height: 34px;
+      font-size: 0.9rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(232,160,180,0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      color: white;
+    }
+    #music-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 18px rgba(232,160,180,0.5);
+    }
+</style>
+
+<script>
+    let playing = true;
+    const iframe = document.getElementById('yt-player');
+
+    function toggleMusic() {
+      const btn = document.getElementById('music-toggle');
+      const note = document.getElementById('music-note');
+      if (playing) {
+        iframe.src = 'about:blank';
+        btn.textContent = '▶';
+        note.style.animationPlayState = 'paused';
+        playing = false;
+      } else {
+        iframe.src = 'https://www.youtube.com/embed/-2RAq5o5pwc?autoplay=1&loop=1&playlist=-2RAq5o5pwc&controls=0&mute=0&start=40';
+        btn.textContent = '⏸';
+        note.style.animationPlayState = 'running';
+        playing = true;
+      }
+    }
+</script>
 
 <script>
     // Floating petals
